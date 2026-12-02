@@ -4,16 +4,16 @@ on:
   workflow_dispatch:
     inputs:
       increment:
-        description: "Version increment type"
+        description: 'Version increment type'
         type: choice
         required: true
-        default: "prepatch"
+        default: 'prepatch'
         options:
-          - "premajor"
-          - "preminor"
-          - "prepatch"
+          - 'premajor'
+          - 'preminor'
+          - 'prepatch'
       preid:
-        description: "--preid"
+        description: '--preid'
         type: string
         required: true
 

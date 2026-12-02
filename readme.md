@@ -43,6 +43,7 @@ export default {
 To build and publish the package, visit the GitHub Actions page of the repository.
 
 You can choose between two workflows:
+
 - `Release Package` to publish a new version of the package.
 - `Pre-Release Package` to publish a new pre-release version of the package.
 
