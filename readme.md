@@ -24,12 +24,15 @@ Edit `package.json`:
 
 ### Extend the preset
 
-Create a `.prettierrc.js` file:
+The package is ESM-only and requires Node.js 26 or newer.
+
+Create a `prettier.config.js` file (in a project with `"type": "module"`, otherwise name it `prettier.config.mjs`):
 
 ```js
-const aboutBitsConfig = require('@aboutbits/prettier-config')
+import aboutBitsConfig from '@aboutbits/prettier-config'
 
-module.exports = {
+/** @type {import('prettier').Config} */
+export default {
   ...aboutBitsConfig,
   singleQuote: false,
 }
