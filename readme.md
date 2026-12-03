@@ -5,6 +5,11 @@
 
 AboutBit's [prettier](https://prettier.io/) config
 
+## Requirements
+
+- Node.js 26 or newer (the package is ESM-only)
+- Prettier 3.4 or newer
+
 ## Usage
 
 Install the package:
@@ -24,8 +29,6 @@ Edit `package.json`:
 
 ### Extend the preset
 
-The package is ESM-only and requires Node.js 26 or newer.
-
 Create a `prettier.config.js` file (in a project with `"type": "module"`, otherwise name it `prettier.config.mjs`):
 
 ```js
@@ -36,6 +39,14 @@ export default {
   ...aboutBitsConfig,
   singleQuote: false,
 }
+```
+
+### Migrate from version 2
+
+Version 3 replaces `index.json` with `index.js`. If you pass the config by path, update the path:
+
+```sh
+prettier --config ./node_modules/@aboutbits/prettier-config/index.js .
 ```
 
 ## Build & Publish
