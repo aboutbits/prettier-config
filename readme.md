@@ -5,6 +5,11 @@
 
 AboutBit's [prettier](https://prettier.io/) config
 
+## Requirements
+
+- Node.js 26 or newer (the package is ESM-only)
+- Prettier 3.4 or newer
+
 ## Usage
 
 Install the package:
@@ -24,15 +29,24 @@ Edit `package.json`:
 
 ### Extend the preset
 
-Create a `.prettierrc.js` file:
+Create a `prettier.config.js` file (in a project with `"type": "module"`, otherwise name it `prettier.config.mjs`):
 
 ```js
-const aboutBitsConfig = require('@aboutbits/prettier-config')
+import aboutBitsConfig from '@aboutbits/prettier-config'
 
-module.exports = {
+/** @type {import('prettier').Config} */
+export default {
   ...aboutBitsConfig,
   singleQuote: false,
 }
+```
+
+### Migrate from version 2
+
+Version 3 replaces `index.json` with `index.js`. If you pass the config by path, update the path:
+
+```sh
+prettier --config ./node_modules/@aboutbits/prettier-config/index.js .
 ```
 
 ## Build & Publish
@@ -40,6 +54,7 @@ module.exports = {
 To build and publish the package, visit the GitHub Actions page of the repository.
 
 You can choose between two workflows:
+
 - `Release Package` to publish a new version of the package.
 - `Pre-Release Package` to publish a new pre-release version of the package.
 

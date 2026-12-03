@@ -4,15 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       increment:
-        description: "Version increment type"
+        description: 'Version increment type'
         type: choice
         required: true
-        default: "patch"
+        default: 'patch'
         options:
-          - "major"
-          - "minor"
-          - "patch"
-          - "prerelease"
+          - 'major'
+          - 'minor'
+          - 'patch'
+          - 'prerelease'
 
 jobs:
   build-and-publish:

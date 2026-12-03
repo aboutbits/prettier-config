@@ -17,21 +17,35 @@
     "prettier"
   ],
   "private": false,
+  "type": "module",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
     "access": "public"
   },
-  "prettier": "./index.json",
-  "exports": "./index.json",
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "prettier": "./index.js",
   "engines": {
-    "npm": ">=10",
-    "node": ">=18"
+    "npm": ">=11",
+    "node": ">=26"
   },
   "scripts": {
     "format": "prettier -w .",
     "postversion": "git push && git push --tags"
   },
   "peerDependencies": {
-    "prettier": "^3.0.0"
+    "prettier": "^3.4.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1"
   }
 }
